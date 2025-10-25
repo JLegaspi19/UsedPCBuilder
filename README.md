@@ -1,1 +1,1 @@
-john kevin hadi
+A Platform designed to help builders find the best deals on both new and used computer parts. Like PC Part Picker, it lets users select and compare components for compatibility, but with the added benefit of including secondhand options for budget friendly builds. Whether you’re upgrading, building from scratch, or saving money with pre-owned parts, Used PC Picker makes it easy to plan and optimize your setup.
