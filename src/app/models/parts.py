@@ -17,7 +17,7 @@ class PartCategory(enum.Enum):
     RAM = "RAM"
     STORAGE = "Storage"
     PSU = "PSU"
-    case = "Case"
+    CASE = "Case"
     COOLER = "Cooler"
 
 
