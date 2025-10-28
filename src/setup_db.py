@@ -181,7 +181,7 @@ storage_price = Pricing(
 case = Part(
     name="Fractal Design Torrent Compact",
     manufacturer="Fractal Design",
-    category=PartCategory.Case,
+    category=PartCategory.CASE,
     specs={
         "form_factor": "ATX",
         "max_gpu_length_mm": 355
