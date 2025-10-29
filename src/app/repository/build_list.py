@@ -12,6 +12,8 @@ from app.schemas.build_list import BuildCreate
 class BuildListRepository:
     """Repository for build list data access."""
 
+# Create a new build. Using string for name and description. Saved in DB as int
+
     @staticmethod
     def create_build(db: Session, build: BuildCreate) -> Build:
         """
@@ -32,6 +34,26 @@ class BuildListRepository:
         db.commit()
         db.refresh(new_build)
         return new_build
+    
+# Get Build with Parts List
+
+    @staticmethod
+    def get_build_by_id(db: Session, build_id: int) -> Build | None:
+        """
+            Get build by ID with all its parts.
+
+        Args:
+            db: Database session
+            build_id: ID of the build to retrieve
+
+        Returns:
+            Build | None: Build with all parts if found, None otherwise
+        """
+        return (
+        db.query(Build)
+        .filter(Build.id == build_id)
+        .first()
+    )
 
 # Only have Docstring for create build and CPU. The rest of the components will have similar Args and returns
 
@@ -298,3 +320,5 @@ class BuildListRepository:
         db.commit()
         db.refresh(new_build_part)
         return new_build_part
+    
+    
