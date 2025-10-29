@@ -1,7 +1,7 @@
 """
 Build List repository.
 
-This module provides data access layer for build list operations.
+Layer between database and API endpoints
 """
 from sqlalchemy.orm import Session
 from app.models.build_list import Build, BuildPart
