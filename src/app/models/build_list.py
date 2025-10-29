@@ -58,8 +58,8 @@ class BuildPart(Base):
 
     # Relationships to other tables
     build = relationship("Build", back_populates="build_parts")         # Link to parent Build
-    part = relationship("Part", back_populates="build_parts")           # Link to the chosen Part
-    selected_pricing = relationship("Pricing", back_populates="selected_pricing")  # Link to Pricing table
+    part = relationship("Part")
+    selected_pricing = relationship("Pricing")
 
     def __repr__(self):
         """Readable representation for debugging/logging."""
