@@ -1,0 +1,314 @@
+"""
+API routes for Build Lists.
+
+Define endpoint for creating a build. Define endpoints to add parts to builds
+"""
+from typing import Annotated
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.repository.build_list import BuildListRepository
+from app.schemas.build_list import (
+    BuildCreate,
+    BuildOut,
+    BuildPartOut,
+    AddComponentRequest
+)
+
+router = APIRouter(
+    prefix="/builds",
+    tags=["builds"]
+)
+
+
+@router.post(
+    "/",
+    response_model=BuildOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_build(
+    build: BuildCreate,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildOut:
+    """
+    Create a new build.
+    
+    Args:
+        build: Build creation data
+        db: Database session
+        
+    Returns:
+        BuildOut: Created build
+    """
+    new_build = BuildListRepository.create_build(db, build)
+    return new_build
+
+# Route to get list of parts from build. Requires ID of build. 
+
+@router.get(
+    "/{build_id}",
+    response_model=BuildOut,
+)
+def get_build(
+    build_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildOut:
+    """
+    Get a build with all its parts.
+    
+    Args:
+        build_id: ID of build (int)
+        db: Database session
+        
+    Returns:
+        BuildOut: Build with all parts
+        
+    Raises:
+        HTTPException: If build with given ID is not found
+    """
+    build = BuildListRepository.get_build_by_id(db, build_id)
+    
+    if not build:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return build
+
+from app.services import build_list as build_list_service
+
+# Route to get total price of build. Requires user's build to in DB. Parts do not have to be in build
+@router.get(
+    "/{build_id}/total",
+)
+def get_build_total(
+    build_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Get the total price of all parts in a build.
+    
+    Args:
+        build_id: ID of the build (required)
+        db: Database session
+        
+    Returns:
+        dict: Build ID and total price
+        
+    Raises:
+        HTTPException: If build with given ID is not found
+    """
+    total = build_list_service.calculate_build_total_price(db, build_id)
+    
+    if total is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return {"build_id": build_id, "total_price": total}
+
+# Only has docstring for CPU. Args, Return, Raises are generally the same for all components
+
+@router.post(
+    "/{build_id}/cpu",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_cpu(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+    """
+    Add a CPU to the build.
+    
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a CPU
+    """
+    result = BuildListRepository.add_cpu_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not a CPU or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/motherboard",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_motherboard(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+    
+    result = BuildListRepository.add_motherboard_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not a Motherboard or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/ram",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_ram(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+   
+    result = BuildListRepository.add_ram_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not RAM or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/storage",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_storage(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+    
+    result = BuildListRepository.add_storage_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not Storage or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/gpu",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_gpu(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+    
+    result = BuildListRepository.add_gpu_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not a GPU or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/case",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_case(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+   
+    result = BuildListRepository.add_case_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not a Case or mismatched pricing ID"
+        )
+    
+    return result
+
+
+@router.post(
+    "/{build_id}/psu",
+    response_model=BuildPartOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_psu(
+    build_id: int,
+    request: AddComponentRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildPartOut:
+   
+    result = BuildListRepository.add_psu_to_build(
+        db,
+        build_id,
+        request.part_id,
+        request.selected_pricing_id
+    )
+    
+    if not result:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid build ID or part is not a PSU or mismatched pricing ID"
+        )
+    
+    return result

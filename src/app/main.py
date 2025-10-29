@@ -4,7 +4,8 @@ FAST API Initialization
 from fastapi import FastAPI
 from app.core.database import Base, engine
 from app.core.settings import settings
-from app.routes import parts                
+from app.routes import parts
+from app.routes import build_list
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -16,6 +17,7 @@ app = FastAPI(
 )
 
 app.include_router(parts.router)
+app.include_router(build_list.router)
 
 @app.get("/")
 def root():
