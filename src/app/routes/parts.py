@@ -1,15 +1,17 @@
 """
 API routes for Parts
 """
+from typing import Annotated
+from enum import Enum
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from typing import List
-from enum import Enum
 
 from app.core.database import get_db
-from app.repository import parts as part_repository
+from app.repository.parts import PartsRepository
+
 
 class PartCategoryEnum(str, Enum):
+    """Enum for part categories."""
     CPU = "CPU"
     GPU = "GPU"
     MOTHERBOARD = "MOTHERBOARD"
@@ -19,24 +21,49 @@ class PartCategoryEnum(str, Enum):
     CASE = "CASE"
     COOLER = "COOLER"
 
+
 router = APIRouter(
     prefix="/parts",
     tags=["parts"]
 )
 
-# Route to get all Parts
+
 @router.get("/")
-def get_all_parts(db: Session = Depends(get_db)):
-    """Return all parts in DB"""
-    parts = part_repository.get_all_parts(db)
+def get_all_parts(
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Return all parts in database.
+    
+    Args:
+        db: Database session
+        
+    Returns:
+        List of all parts
+    """
+    parts = PartsRepository.get_all_parts(db)
     return parts
 
 
-# Route to get Specfic Part by ID
 @router.get("/{part_id}")
-def get_part_by_id(part_id: int, db: Session = Depends(get_db)):
-    """Find specific part via ID (1, 2, 3, 4, 5)"""
-    part = part_repository.get_part_by_id(db, part_id)
+def get_part_by_id(
+    part_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Find specific part by ID.
+    
+    Args:
+        part_id: ID of the part to retrieve
+        db: Database session
+        
+    Returns:
+        Part: The requested part
+        
+    Raises:
+        Error If part with given ID is not found
+    """
+    part = PartsRepository.get_part_by_id(db, part_id)
     
     if not part:
         raise HTTPException(
@@ -46,8 +73,21 @@ def get_part_by_id(part_id: int, db: Session = Depends(get_db)):
     
     return part
 
-# Route to get all parts from a certain category
+
 @router.get("/category/{category}")
-def get_parts_by_category(category: PartCategoryEnum, db: Session = Depends(get_db)):
-    part = part_repository.get_parts_by_category(db, category)
-    return part
+def get_parts_by_category(
+    category: PartCategoryEnum,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Get all parts from a specific category.
+    
+    Args:
+        category: Category of parts to retrieve (CPU, GPU, etc.)
+        db: Database session
+        
+    Returns:
+        List of parts in the specific category
+    """
+    parts = PartsRepository.get_parts_by_category(db, category)
+    return parts
