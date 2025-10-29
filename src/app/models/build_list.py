@@ -6,7 +6,7 @@ Build and BuildPart models
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
-from app.models.part import Base # Import from py
+from app.models.parts import Base # Import from py
 
 
 class Build(Base):
