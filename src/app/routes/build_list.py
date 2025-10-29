@@ -44,6 +44,39 @@ def create_build(
     new_build = BuildListRepository.create_build(db, build)
     return new_build
 
+# Route to get list of parts from build. Requires ID of build. 
+
+@router.get(
+    "/{build_id}",
+    response_model=BuildOut,
+)
+def get_build(
+    build_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildOut:
+    """
+    Get a build with all its parts.
+    
+    Args:
+        build_id: ID of build (int)
+        db: Database session
+        
+    Returns:
+        BuildOut: Build with all parts
+        
+    Raises:
+        HTTPException: If build with given ID is not found
+    """
+    build = BuildListRepository.get_build_by_id(db, build_id)
+    
+    if not build:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return build
+
 # Only has docstring for CPU. Args, Return, Raises are generally the same for all components
 
 @router.post(
