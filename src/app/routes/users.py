@@ -12,10 +12,10 @@ from sqlalchemy.orm import Session
 from app.core.auth import create_access_token
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
-from app.models.user import User
-from app.schemas.user import Token, UserCreate
-from app.schemas.user import User as UserSchema
-from app.services.user import user_service
+from app.models.users import User
+from app.schemas.users import Token, UserCreate
+from app.schemas.users import User as UserSchema
+from app.services.users import user_service
 
 api_router = APIRouter(
     prefix="/user",
@@ -32,17 +32,13 @@ def register(
     return user_service.create(db=db, user=user)
 
 
+@api_router.post("/register", response_model=UserSchema, status_code=status.HTTP_201_CREATED)
+def register(user: UserCreate, db: Annotated[Session, Depends(get_db)]) -> User:
+    return user_service.create(db=db, user=user)
+
 @api_router.post("/login", response_model=Token)
-def login(
-    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
-    db: Annotated[Session, Depends(get_db)],
-) -> Token:
-    """Authenticate a user and return an access token."""
-    user = user_service.authenticate(
-        db,
-        email=form_data.username,
-        password=form_data.password,
-    )
+def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()], db: Annotated[Session, Depends(get_db)]) -> Token:
+    user = user_service.authenticate(db, form_data.username, form_data.password)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -51,6 +47,7 @@ def login(
         )
     access_token = create_access_token(data={"sub": user.email})
     return Token(access_token=access_token, token_type="bearer")
+
 
 
 @api_router.get("/me", response_model=UserSchema)

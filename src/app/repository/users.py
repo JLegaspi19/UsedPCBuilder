@@ -5,8 +5,8 @@ in the Used PC Builder website.
 """
 
 from sqlalchemy.orm import Session
-from app.models.user import User
-from app.schemas.user import UserCreate
+from app.models.users import User
+from app.schemas.users import UserCreate
 
 
 class UserRepository:

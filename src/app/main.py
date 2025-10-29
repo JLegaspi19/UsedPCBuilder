@@ -4,8 +4,7 @@ FAST API Initialization
 from fastapi import FastAPI
 from app.core.database import Base, engine
 from app.core.settings import settings
-from app.routes import parts
-from app.routes import build_list
+from app.routes import parts, build_list, users
 
 # Create database tables
 Base.metadata.create_all(bind=engine)

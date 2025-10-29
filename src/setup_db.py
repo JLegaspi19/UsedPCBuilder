@@ -11,6 +11,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.models.parts import Base, Part, Pricing, PartCategory, PriceCondition # type: ignore
 from app.models.build_list import Build, BuildPart
+from app.models.users import User
 
 # Create SQLite database
 engine = create_engine('sqlite:///./pc_builder.db', echo=True)
