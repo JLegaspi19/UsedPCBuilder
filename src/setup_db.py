@@ -12,7 +12,7 @@ from sqlalchemy.orm import sessionmaker
 from app.models.parts import Base, Part, Pricing, PartCategory, PriceCondition # type: ignore
 
 # Create SQLite database
-engine = create_engine('sqlite:///pc_builder.db', echo=True)
+engine = create_engine('sqlite:///./pc_builder.db', echo=True)
 
 # Create all tables
 Base.metadata.create_all(engine)
@@ -26,6 +26,7 @@ print("✅ Database tables created!")
 # To add more parts to a certain category, have to increment category name. IE: CPU1, CPU2, Motherboard1, Motherboard2
 
 # CPUs 
+# CPU1
 cpu1 = Part(
     name="AMD Ryzen 7 9800X3D",
     manufacturer="AMD",
@@ -44,6 +45,26 @@ cpu1_price = Pricing(
     price=479.00,
     url="https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9800x3d/p/N82E16819113877"
 )
+
+cpu2 = Part(
+    name="AMD Ryzen 5 7600X",
+    manufacturer="AMD",
+    category=PartCategory.CPU,
+    specs={
+        "socket": "AM5",
+        "tdp_watts": 105,
+        "integrated_graphics": True
+    }
+)
+
+cpu2_price = Pricing(
+    part=cpu2,
+    source="Newegg",
+    condition=PriceCondition.NEW,
+    price=174.49,
+    url="https://www.newegg.com/p/N82E16819113770"
+)
+
 
 # Motherboard
 motherboard = Part(
@@ -175,8 +196,8 @@ case_price = Pricing(
 )
 
 # Add everything to database
-session.add_all([cpu1, motherboard, ram, gpu, psu, storage, case])
-session.add_all([cpu1_price, mobo_price_new, mobo_price_used, ram_price, gpu_price_new, gpu_price_used, psu_price, storage_price, case_price])
+session.add_all([cpu1, cpu2, motherboard, ram, gpu, psu, storage, case])
+session.add_all([cpu1_price, cpu2_price, mobo_price_new, mobo_price_used, ram_price, gpu_price_new, gpu_price_used, psu_price, storage_price, case_price])
 
 session.commit()
 
