@@ -1,0 +1,32 @@
+[project]
+name = "used-pc-builder"
+version = "0.1.0"
+description = "A backend service for PC builder application"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[all]>=0.118.0",
+    "sqlalchemy>=2.0.43",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.13.1",
+]
+
+[tool.ruff]
+line-length = 88
+lint.select = ["ALL"]
+fix = true
+lint.ignore = [
+    "E501",  # line too long (handled by line-length)
+    "D107",  # missing docstring in __init__
+    "D104",  # missing docstring in package
+    "D",     # missing docstring in public modules, classes, functions, and methods
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # ignore unused imports in __init__.py files
