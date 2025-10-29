@@ -77,6 +77,39 @@ def get_build(
     
     return build
 
+from app.services import build_list as build_list_service
+
+# Route to get total price of build. Requires user's build to in DB. Parts do not have to be in build
+@router.get(
+    "/{build_id}/total",
+)
+def get_build_total(
+    build_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Get the total price of all parts in a build.
+    
+    Args:
+        build_id: ID of the build (required)
+        db: Database session
+        
+    Returns:
+        dict: Build ID and total price
+        
+    Raises:
+        HTTPException: If build with given ID is not found
+    """
+    total = build_list_service.calculate_build_total_price(db, build_id)
+    
+    if total is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return {"build_id": build_id, "total_price": total}
+
 # Only has docstring for CPU. Args, Return, Raises are generally the same for all components
 
 @router.post(
