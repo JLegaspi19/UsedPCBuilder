@@ -35,6 +35,29 @@ class BuildListRepository:
         db.refresh(new_build)
         return new_build
     
+# Delete build via Build ID
+
+    @staticmethod
+    def delete_build(db: Session, build_id: int) -> bool:
+        """
+        Delete a build and all its parts via build ID
+
+        Args:
+            db: Database session
+            build_id: ID of the build to delete
+
+        Returns:
+            bool: True if deleted successfully, False if not found
+        """
+        build = db.query(Build).filter(Build.id == build_id).first()
+    
+        if not build:
+            return False
+    
+        db.delete(build)
+        db.commit()
+        return True
+    
 # Get Build with Parts List
 
     @staticmethod
@@ -321,4 +344,29 @@ class BuildListRepository:
         db.refresh(new_build_part)
         return new_build_part
     
+# Delete part from build using build_part_id
+
+    @staticmethod
+    def remove_part_from_build(db: Session, build_part_id: int) -> bool:
+        """
+        Remove a part from a build via PartID
+
+        Args:
+            db: Database session
+            build_part_id: ID of the build part to remove
+
+        Returns:
+            bool: True if deleted successfully, False if not found
+        """
+        build_part = (
+        db.query(BuildPart)
+        .filter(BuildPart.id == build_part_id)
+        .first()
+    )
     
+        if not build_part:
+            return False
+        
+        db.delete(build_part)
+        db.commit()
+        return True   
