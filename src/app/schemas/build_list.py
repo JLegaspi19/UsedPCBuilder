@@ -44,3 +44,8 @@ class BuildOut(BuildBase):
 
     class Config:
         from_attributes = True
+
+class AddComponentRequest(BaseModel):
+    """Schema for adding a component to a build"""
+    part_id: int
+    selected_pricing_id: Optional[int] = None
