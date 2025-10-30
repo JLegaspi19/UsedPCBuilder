@@ -13,7 +13,9 @@ from app.schemas.build_list import (
     BuildCreate,
     BuildOut,
     BuildPartOut,
-    AddComponentRequest
+    AddComponentRequest,
+    BuildUpdate
+
 )
 
 router = APIRouter(
@@ -43,6 +45,34 @@ def create_build(
     """
     new_build = BuildListRepository.create_build(db, build)
     return new_build
+
+# Delete build via build ID
+
+@router.delete(
+    "/{build_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_build(
+    build_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Delete a build and all its parts.
+    
+    Args:
+        build_id: ID of the build to delete
+        db: Database session
+        
+    Raises:
+        HTTPException: If build not found
+    """
+    deleted = BuildListRepository.delete_build(db, build_id)
+    
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
 
 # Route to get list of parts from build. Requires ID of build. 
 
@@ -312,3 +342,63 @@ def add_psu(
         )
     
     return result
+
+@router.delete(
+    "/{build_id}/parts/{build_part_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def remove_part_from_build(
+    build_id: int,
+    build_part_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    """
+    Remove a part from the build.
+    
+    Args:
+        build_id: ID of the build
+        build_part_id: ID of the build part to remove
+        db: Database session
+        
+    Raises:
+        HTTPException: If build part not found
+    """
+    deleted = BuildListRepository.remove_part_from_build(db, build_part_id)
+    
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Part not found in build"
+        )
+    
+@router.put(
+    "/{build_id}",
+    response_model=BuildOut,
+)
+def update_build(
+    build_id: int,
+    build_update: BuildUpdate,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildOut:
+    """
+    Update build name and description    
+    Args:
+        build_id: ID of the build to update
+        build_update: New build data
+        db: Database session
+        
+    Returns:
+        BuildOut: Updated build
+        
+    Raises:
+        HTTPException: If build not found
+    """
+    updated_build = BuildListRepository.update_build(db, build_id, build_update)
+    
+    if not updated_build:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return updated_build

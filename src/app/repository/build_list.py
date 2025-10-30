@@ -6,7 +6,7 @@ Layer between database and API endpoints
 from sqlalchemy.orm import Session
 from app.models.build_list import Build, BuildPart
 from app.models.parts import Part, PartCategory, Pricing
-from app.schemas.build_list import BuildCreate
+from app.schemas.build_list import BuildCreate, BuildUpdate
 
 
 class BuildListRepository:
@@ -34,6 +34,29 @@ class BuildListRepository:
         db.commit()
         db.refresh(new_build)
         return new_build
+    
+# Delete build via Build ID
+
+    @staticmethod
+    def delete_build(db: Session, build_id: int) -> bool:
+        """
+        Delete a build and all its parts via build ID
+
+        Args:
+            db: Database session
+            build_id: ID of the build to delete
+
+        Returns:
+            bool: True if deleted successfully, False if not found
+        """
+        build = db.query(Build).filter(Build.id == build_id).first()
+    
+        if not build:
+            return False
+    
+        db.delete(build)
+        db.commit()
+        return True
     
 # Get Build with Parts List
 
@@ -321,4 +344,60 @@ class BuildListRepository:
         db.refresh(new_build_part)
         return new_build_part
     
+# Delete part from build using build_part_id
+
+    @staticmethod
+    def remove_part_from_build(db: Session, build_part_id: int) -> bool:
+        """
+        Remove a part from a build via PartID
+
+        Args:
+            db: Database session
+            build_part_id: ID of the build part to remove
+
+        Returns:
+            bool: True if deleted successfully, False if not found
+        """
+        build_part = (
+        db.query(BuildPart)
+        .filter(BuildPart.id == build_part_id)
+        .first()
+    )
     
+        if not build_part:
+            return False
+        
+        db.delete(build_part)
+        db.commit()
+        return True   
+
+    @staticmethod
+    def update_build(
+        db: Session,
+        build_id: int,
+        build_update: BuildUpdate
+    ) -> Build | None:
+        """
+        Update a build's name and/or description.
+
+        Args:
+            db: Database session
+            build_id: ID of the build to update
+            build_update: New build data
+
+        Returns:
+            Build | None: Updated build if found, None otherwise
+        """
+        build = db.query(Build).filter(Build.id == build_id).first()
+    
+        if not build:
+            return None
+    
+        if build_update.name is not None:
+            build.name = build_update.name
+        if build_update.description is not None:
+            build.description = build_update.description
+    
+        db.commit()
+        db.refresh(build)
+        return build
