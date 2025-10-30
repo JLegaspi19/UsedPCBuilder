@@ -6,7 +6,7 @@ Layer between database and API endpoints
 from sqlalchemy.orm import Session
 from app.models.build_list import Build, BuildPart
 from app.models.parts import Part, PartCategory, Pricing
-from app.schemas.build_list import BuildCreate
+from app.schemas.build_list import BuildCreate, BuildUpdate
 
 
 class BuildListRepository:
@@ -370,3 +370,34 @@ class BuildListRepository:
         db.delete(build_part)
         db.commit()
         return True   
+
+    @staticmethod
+    def update_build(
+        db: Session,
+        build_id: int,
+        build_update: BuildUpdate
+    ) -> Build | None:
+        """
+        Update a build's name and/or description.
+
+        Args:
+            db: Database session
+            build_id: ID of the build to update
+            build_update: New build data
+
+        Returns:
+            Build | None: Updated build if found, None otherwise
+        """
+        build = db.query(Build).filter(Build.id == build_id).first()
+    
+        if not build:
+            return None
+    
+        if build_update.name is not None:
+            build.name = build_update.name
+        if build_update.description is not None:
+            build.description = build_update.description
+    
+        db.commit()
+        db.refresh(build)
+        return build
