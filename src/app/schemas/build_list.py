@@ -72,3 +72,8 @@ class AddComponentRequest(BaseModel):
     """Schema for adding a component to a build"""
     part_id: int
     selected_pricing_id: int | None = None
+
+class BuildUpdate(BaseModel):
+    """Schema for updating a build."""
+    name: str | None = None
+    description: str | None = None
