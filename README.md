@@ -11,9 +11,9 @@ A Platform designed to help builders find the best deals on both new and used co
 
 ### Installation
 
-1. **Clone the repository**
+1. **Clone the repository** (If you don't have it yet)
 ```bash
-   git clone <repo url> (If you don't have it yet)
+   git clone <repo url>
    cd used-pc-builder
 ```
 
