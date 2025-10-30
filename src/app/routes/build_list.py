@@ -13,7 +13,9 @@ from app.schemas.build_list import (
     BuildCreate,
     BuildOut,
     BuildPartOut,
-    AddComponentRequest
+    AddComponentRequest,
+    BuildUpdate
+
 )
 
 router = APIRouter(
@@ -368,3 +370,35 @@ def remove_part_from_build(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Part not found in build"
         )
+    
+@router.put(
+    "/{build_id}",
+    response_model=BuildOut,
+)
+def update_build(
+    build_id: int,
+    build_update: BuildUpdate,
+    db: Annotated[Session, Depends(get_db)],
+) -> BuildOut:
+    """
+    Update build name and description    
+    Args:
+        build_id: ID of the build to update
+        build_update: New build data
+        db: Database session
+        
+    Returns:
+        BuildOut: Updated build
+        
+    Raises:
+        HTTPException: If build not found
+    """
+    updated_build = BuildListRepository.update_build(db, build_id, build_update)
+    
+    if not updated_build:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Build with id {build_id} not found"
+        )
+    
+    return updated_build
