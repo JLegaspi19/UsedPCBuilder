@@ -13,7 +13,7 @@ A Platform designed to help builders find the best deals on both new and used co
 
 1. **Clone the repository**
 ```bash
-   git clone <repo url>
+   git clone <repo url> (If you don't have it yet)
    cd used-pc-builder
 ```
 
