@@ -22,13 +22,13 @@ class PartCategoryEnum(str, Enum):
     COOLER = "COOLER"
 
 
-router = APIRouter(
+api_router = APIRouter(
     prefix="/parts",
     tags=["parts"]
 )
 
 
-@router.get("/")
+@api_router.get("/")
 def get_all_parts(
     db: Annotated[Session, Depends(get_db)],
 ):
@@ -45,7 +45,7 @@ def get_all_parts(
     return parts
 
 
-@router.get("/{part_id}")
+@api_router.get("/{part_id}")
 def get_part_by_id(
     part_id: int,
     db: Annotated[Session, Depends(get_db)],
@@ -74,7 +74,7 @@ def get_part_by_id(
     return part
 
 
-@router.get("/category/{category}")
+@api_router.get("/category/{category}")
 def get_parts_by_category(
     category: PartCategoryEnum,
     db: Annotated[Session, Depends(get_db)],

@@ -18,13 +18,13 @@ from app.schemas.build_list import (
 
 )
 
-router = APIRouter(
+api_router = APIRouter(
     prefix="/builds",
     tags=["builds"]
 )
 
 
-@router.post(
+@api_router.post(
     "/",
     response_model=BuildOut,
     status_code=status.HTTP_201_CREATED,
@@ -48,7 +48,7 @@ def create_build(
 
 # Delete build via build ID
 
-@router.delete(
+@api_router.delete(
     "/{build_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
@@ -76,7 +76,7 @@ def delete_build(
 
 # Route to get list of parts from build. Requires ID of build. 
 
-@router.get(
+@api_router.get(
     "/{build_id}",
     response_model=BuildOut,
 )
@@ -110,7 +110,7 @@ def get_build(
 from app.services import build_list as build_list_service
 
 # Route to get total price of build. Requires user's build to in DB. Parts do not have to be in build
-@router.get(
+@api_router.get(
     "/{build_id}/total",
 )
 def get_build_total(
@@ -142,7 +142,7 @@ def get_build_total(
 
 # Only has docstring for CPU. Args, Return, Raises are generally the same for all components
 
-@router.post(
+@api_router.post(
     "/{build_id}/cpu",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -182,7 +182,7 @@ def add_cpu(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/motherboard",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -209,7 +209,7 @@ def add_motherboard(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/ram",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -236,7 +236,7 @@ def add_ram(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/storage",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -263,7 +263,7 @@ def add_storage(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/gpu",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -290,7 +290,7 @@ def add_gpu(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/case",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -317,7 +317,7 @@ def add_case(
     return result
 
 
-@router.post(
+@api_router.post(
     "/{build_id}/psu",
     response_model=BuildPartOut,
     status_code=status.HTTP_201_CREATED,
@@ -343,7 +343,7 @@ def add_psu(
     
     return result
 
-@router.delete(
+@api_router.delete(
     "/{build_id}/parts/{build_part_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
@@ -371,7 +371,7 @@ def remove_part_from_build(
             detail="Part not found in build"
         )
     
-@router.put(
+@api_router.put(
     "/{build_id}",
     response_model=BuildOut,
 )
