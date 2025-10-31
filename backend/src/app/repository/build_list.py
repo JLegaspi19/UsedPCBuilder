@@ -135,6 +135,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a Mobo to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the mobo part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
@@ -171,6 +183,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a Ram to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the Ram part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
@@ -207,6 +231,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a storage to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the storage part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
@@ -243,6 +279,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a GPU to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the GPU part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
@@ -279,6 +327,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a case to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the case part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
@@ -315,6 +375,18 @@ class BuildListRepository:
         part_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
+        """
+        Add a PSU to the build.
+
+        Args:
+            db: Database session
+            build_id: ID of the build
+            part_id: ID of the PSU part
+            selected_pricing_id: Optional pricing ID
+
+        Returns:
+            BuildPart | None: Created build part if successful, None otherwise
+        """
         build = db.query(Build).filter(Build.id == build_id).first()
         if not build:
             return None
