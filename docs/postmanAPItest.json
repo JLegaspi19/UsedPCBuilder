@@ -1,10 +1,10 @@
 {
 	"info": {
-		"_postman_id": "6b207fac-51d5-4a65-a203-11bbe39f7623",
-		"name": "UsedPCBuilderAPI",
+		"_postman_id": "7aa85ea5-1531-4837-9171-d0d975954bc7",
+		"name": "UsedPCBuilderAPI-old",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "49662005",
-		"_collection_link": "https://jlegaspi19-4637332.postman.co/workspace/John-Legaspi's-Workspace~962320cb-aaf8-4b1f-83a3-b8fcb47173ab/collection/49662005-6b207fac-51d5-4a65-a203-11bbe39f7623?action=share&source=collection_link&creator=49662005"
+		"_collection_link": "https://jlegaspi19-4637332.postman.co/workspace/John-Legaspi's-Workspace~962320cb-aaf8-4b1f-83a3-b8fcb47173ab/collection/49662005-7aa85ea5-1531-4837-9171-d0d975954bc7?action=share&source=collection_link&creator=49662005"
 	},
 	"item": [
 		{
@@ -85,7 +85,7 @@
 			"name": "Builds",
 			"item": [
 				{
-					"name": "Create Build",
+					"name": "Create Build Copy",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -117,7 +117,7 @@
 					"response": []
 				},
 				{
-					"name": "Update Build",
+					"name": "Update Build Copy",
 					"request": {
 						"method": "PUT",
 						"header": [],
@@ -149,7 +149,7 @@
 					"response": []
 				},
 				{
-					"name": "Add CPU",
+					"name": "Add CPU Copy",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -182,7 +182,205 @@
 					"response": []
 				},
 				{
-					"name": "Get Build",
+					"name": "Add Motherboard Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 3, \"selected_pricing_id\": 3}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/motherboard",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"motherboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Ram Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 4, \"selected_pricing_id\": 5}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/ram",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"ram"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Storage Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 7, \"selected_pricing_id\": 9}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/storage",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"storage"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add GPU Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 5, \"selected_pricing_id\": 7}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/gpu",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"gpu"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Case Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 8, \"selected_pricing_id\": 10}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/case",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"case"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add PSU Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"part_id\": 6, \"selected_pricing_id\": 8}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1/psu",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1",
+								"psu"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Build Copy",
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -205,30 +403,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Build",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "http://127.0.0.1:8000/builds/1",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"builds",
-								"1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get Build Total",
+					"name": "Get Build Total Copy",
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -252,7 +427,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Part by Build_Part_ID",
+					"name": "Delete Part by Build_Part_ID Copy",
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -271,6 +446,29 @@
 								"1",
 								"parts",
 								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Build Copy",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/builds/1",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"builds",
+								"1"
 							]
 						}
 					},
