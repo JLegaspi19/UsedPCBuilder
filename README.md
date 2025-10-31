@@ -50,6 +50,8 @@ A Platform designed to help builders find the best deals on both new and used co
 ## Postman Testing
 [Link to Postman Collection](https://jlegaspi19-4637332.postman.co/workspace/John-Legaspi's-Workspace~962320cb-aaf8-4b1f-83a3-b8fcb47173ab/collection/49662005-6b207fac-51d5-4a65-a203-11bbe39f7623?action=share&source=copy-link&creator=49662005)
 
+Make sure to run this test first or make sure there are no other builds saved in the local database. 
+
 
 ## Project Structure
 ```
