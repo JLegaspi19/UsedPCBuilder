@@ -192,7 +192,20 @@ def add_motherboard(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
+    """
+    Add a mobo to the build.
     
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a mobo
+    """
     result = BuildListRepository.add_motherboard_to_build(
         db,
         build_id,
@@ -219,7 +232,20 @@ def add_ram(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
-   
+    """
+    Add a ram to the build.
+    
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a ram
+    """
     result = BuildListRepository.add_ram_to_build(
         db,
         build_id,
@@ -246,7 +272,20 @@ def add_storage(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
+    """
+    Add storage to the build.
     
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a storage
+    """
     result = BuildListRepository.add_storage_to_build(
         db,
         build_id,
@@ -273,7 +312,20 @@ def add_gpu(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
+    """
+    Add a gpu to the build.
     
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a gpu
+    """
     result = BuildListRepository.add_gpu_to_build(
         db,
         build_id,
@@ -300,7 +352,20 @@ def add_case(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
-   
+    """
+    Add a case to the build.
+    
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a case
+    """
     result = BuildListRepository.add_case_to_build(
         db,
         build_id,
@@ -327,7 +392,20 @@ def add_psu(
     request: AddComponentRequest,
     db: Annotated[Session, Depends(get_db)],
 ) -> BuildPartOut:
-   
+    """
+    Add a psu to the build.
+    
+    Args:
+        build_id: ID of the build
+        request: Component data (part_id, optional pricing_id)
+        db: Database session
+        
+    Returns:
+        BuildPartOut: Created build part
+        
+    Raises:
+        HTTPException: If build ID is invalid or part is not a psu
+    """
     result = BuildListRepository.add_psu_to_build(
         db,
         build_id,
