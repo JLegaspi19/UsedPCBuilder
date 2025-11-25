@@ -9,19 +9,27 @@ import enum
 Base = declarative_base()
 
 
-class PartCategory(enum.Enum):
-    """Enum for part categories"""
-    CPU = "CPU"
-    GPU = "GPU"
-    MOTHERBOARD = "Motherboard"
-    RAM = "RAM"
-    STORAGE = "Storage"
-    PSU = "PSU"
-    CASE = "Case"
-    COOLER = "Cooler"
+class PartCategory(str, enum.Enum):
+    CPU = "cpu"
+    GPU = "gpu"
+    MOTHERBOARD = "motherboard"
+    RAM = "ram"
+    STORAGE = "storage"
+    PSU = "psu"
+    CASE = "case"
+    COOLER = "cooler"
 
+    @classmethod
+    def _missing_(cls, value):
+        if not isinstance(value, str):
+            return None
+        normalized = value.strip().lower()
+        for member in cls:
+            if member.value == normalized:
+                return member
+        return None
 
-class PriceCondition(enum.Enum):
+class PriceCondition(str, enum.Enum):
     """Enum for price conditions"""
     NEW = "new"
     USED = "used"
@@ -35,7 +43,14 @@ class Part(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String(255), nullable=False)
     manufacturer = Column(String(100), nullable=False)
-    category = Column(Enum(PartCategory), nullable=False)
+    category = Column(
+    Enum(
+        PartCategory,
+        values_callable=lambda enum_cls: [e.value for e in enum_cls],
+        native_enum=False,
+    ),
+    nullable=False
+)
     
     # Store component-specific specs as JSON for flexibility
     # CPU: {"socket": "AM5", "tdp_watts": 120, "integrated_graphics": True}
@@ -61,7 +76,14 @@ class Pricing(Base):
     part_id = Column(Integer, ForeignKey('parts.id'), nullable=False)
     
     source = Column(String(100), nullable=False)
-    condition = Column(Enum(PriceCondition), nullable=False)
+    condition = Column(
+    Enum(
+        PriceCondition,
+        values_callable=lambda enum_cls: [e.value for e in enum_cls],
+        native_enum=False,
+    ),
+    nullable=False
+)
     price = Column(Float, nullable=False)
     url = Column(String(500))
     
