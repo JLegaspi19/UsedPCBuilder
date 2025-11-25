@@ -202,7 +202,7 @@ session.add_all([cpu1_price, cpu2_price, mobo_price_new, mobo_price_used, ram_pr
 
 session.commit()
 
-print("\n✅ Successfully added parts to database!")
+print("\n Successfully added parts to database!")
 
 session.close()
-print("\n✅ Setup complete! Database ready to use.")
+print("\n Setup complete! Database ready to use.")
