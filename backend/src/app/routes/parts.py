@@ -8,18 +8,20 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.repository.parts import PartsRepository
+from app.models.parts import PartCategory  # import the str-enum
+
 
 
 class PartCategoryEnum(str, Enum):
     """Enum for part categories."""
-    CPU = "CPU"
-    GPU = "GPU"
-    MOTHERBOARD = "MOTHERBOARD"
-    RAM = "RAM"
-    STORAGE = "STORAGE"
-    PSU = "PSU"
-    CASE = "CASE"
-    COOLER = "COOLER"
+    CPU = "cpu"
+    GPU = "gpu"
+    MOTHERBOARD = "motherboard"
+    RAM = "ram"
+    STORAGE = "storage"
+    PSU = "psu"
+    CASE = "case"
+    COOLER = "cooler"
 
 
 router = APIRouter(
@@ -76,7 +78,7 @@ def get_part_by_id(
 
 @router.get("/category/{category}")
 def get_parts_by_category(
-    category: PartCategoryEnum,
+    category: PartCategory,
     db: Annotated[Session, Depends(get_db)],
 ):
     """

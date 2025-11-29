@@ -5,14 +5,14 @@ from enum import Enum
 
 # Validation for category
 class PartCategoryEnum(str, Enum):
-    CPU = "CPU"
-    GPU = "GPU"
-    MOTHERBOARD = "Motherboard"
-    RAM = "RAM"
-    STORAGE = "Storage"
-    PSU = "PSU"
-    CASE = "CASE"
-    COOLER = "Cooler"
+    CPU = "cpu"
+    GPU = "gpu"
+    MOTHERBOARD = "motherboard"
+    RAM = "ram"
+    STORAGE = "storage"
+    PSU = "psu"
+    CASE = "case"
+    COOLER = "cooler"
 
 # Base Schema for all parts
 class PartBase(BaseModel):
