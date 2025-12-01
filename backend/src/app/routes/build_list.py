@@ -159,7 +159,7 @@ def get_build_total(
 def add_cpu(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a CPU to the build.
@@ -175,10 +175,12 @@ def add_cpu(
     Raises:
         HTTPException: If build ID is invalid or part is not a CPU
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_cpu_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -199,7 +201,7 @@ def add_cpu(
 def add_motherboard(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a mobo to the build.
@@ -215,10 +217,12 @@ def add_motherboard(
     Raises:
         HTTPException: If build ID is invalid or part is not a mobo
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_motherboard_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -239,7 +243,7 @@ def add_motherboard(
 def add_ram(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a ram to the build.
@@ -255,10 +259,12 @@ def add_ram(
     Raises:
         HTTPException: If build ID is invalid or part is not a ram
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_ram_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -279,7 +285,7 @@ def add_ram(
 def add_storage(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add storage to the build.
@@ -295,10 +301,12 @@ def add_storage(
     Raises:
         HTTPException: If build ID is invalid or part is not a storage
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_storage_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -319,7 +327,7 @@ def add_storage(
 def add_gpu(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a gpu to the build.
@@ -335,10 +343,12 @@ def add_gpu(
     Raises:
         HTTPException: If build ID is invalid or part is not a gpu
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_gpu_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -359,7 +369,7 @@ def add_gpu(
 def add_case(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a case to the build.
@@ -375,10 +385,12 @@ def add_case(
     Raises:
         HTTPException: If build ID is invalid or part is not a case
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_case_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     
@@ -399,7 +411,7 @@ def add_case(
 def add_psu(
     build_id: int,
     request: AddComponentRequest,
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db)],token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildPartOut:
     """
     Add a psu to the build.
@@ -415,10 +427,12 @@ def add_psu(
     Raises:
         HTTPException: If build ID is invalid or part is not a psu
     """
+    user = get_current_user(token, db)
     result = BuildListRepository.add_psu_to_build(
         db,
         build_id,
         request.part_id,
+        user.id,
         request.selected_pricing_id
     )
     

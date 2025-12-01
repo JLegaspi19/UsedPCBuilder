@@ -22,7 +22,7 @@ Base.metadata.create_all(bind=engine)
 SessionLocal = sessionmaker(bind=engine)
 session = SessionLocal()
 
-print("Database tables created!")
+print("\nDatabase tables created!")
 
 # To add more parts to a certain category, have to increment category name. IE: CPU1, CPU2, Motherboard1, Motherboard2
 
@@ -202,7 +202,7 @@ session.add_all([cpu1_price, cpu2_price, mobo_price_new, mobo_price_used, ram_pr
 
 session.commit()
 
-print("\n Successfully added parts to database!")
+print("\nSuccessfully added parts to database!")
 
 session.close()
-print("\n Setup complete! Database ready to use.")
+print("\nSetup complete! Database ready to use.\n")

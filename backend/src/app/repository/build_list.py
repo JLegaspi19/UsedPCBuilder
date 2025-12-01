@@ -86,6 +86,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -100,7 +101,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -134,6 +135,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -148,7 +150,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -182,6 +184,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -196,7 +199,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -230,6 +233,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -244,7 +248,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -278,6 +282,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -292,7 +297,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -326,6 +331,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -340,7 +346,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
@@ -374,6 +380,7 @@ class BuildListRepository:
         db: Session,
         build_id: int,
         part_id: int,
+        user_id: int,
         selected_pricing_id: int | None = None
     ) -> BuildPart | None:
         """
@@ -388,7 +395,7 @@ class BuildListRepository:
         Returns:
             BuildPart | None: Created build part if successful, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id,).first()
         if not build:
             return None
 
