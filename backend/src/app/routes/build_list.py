@@ -8,6 +8,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.auth import oauth2_scheme
+from app.core.dependencies import get_current_user
 from app.repository.build_list import BuildListRepository
 from app.schemas.build_list import (
     BuildCreate,
@@ -32,6 +34,8 @@ router = APIRouter(
 def create_build(
     build: BuildCreate,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
+
 ) -> BuildOut:
     """
     Create a new build.
@@ -43,7 +47,8 @@ def create_build(
     Returns:
         BuildOut: Created build
     """
-    new_build = BuildListRepository.create_build(db, build)
+    user = get_current_user(token, db)
+    new_build = BuildListRepository.create_build(db, build,user.id)
     return new_build
 
 # Delete build via build ID
@@ -55,6 +60,7 @@ def create_build(
 def delete_build(
     build_id: int,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
 ):
     """
     Delete a build and all its parts.
@@ -66,7 +72,8 @@ def delete_build(
     Raises:
         HTTPException: If build not found
     """
-    deleted = BuildListRepository.delete_build(db, build_id)
+    user = get_current_user(token, db)
+    deleted = BuildListRepository.delete_build(db, build_id, user.id)
     
     if not deleted:
         raise HTTPException(
@@ -83,6 +90,7 @@ def delete_build(
 def get_build(
     build_id: int,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildOut:
     """
     Get a build with all its parts.
@@ -97,7 +105,8 @@ def get_build(
     Raises:
         HTTPException: If build with given ID is not found
     """
-    build = BuildListRepository.get_build_by_id(db, build_id)
+    user = get_current_user(token, db)
+    build = BuildListRepository.get_build_by_id(db, build_id, user.id)
     
     if not build:
         raise HTTPException(
@@ -457,6 +466,7 @@ def update_build(
     build_id: int,
     build_update: BuildUpdate,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
 ) -> BuildOut:
     """
     Update build name and description    
@@ -471,7 +481,8 @@ def update_build(
     Raises:
         HTTPException: If build not found
     """
-    updated_build = BuildListRepository.update_build(db, build_id, build_update)
+    user = get_current_user(token, db)
+    updated_build = BuildListRepository.update_build(db, build_id, build_update, user.id)
     
     if not updated_build:
         raise HTTPException(

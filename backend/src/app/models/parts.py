@@ -3,11 +3,10 @@ SQL Model to add parts in DB. We are basically creating the template/table for t
 """
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, Float, JSON, DateTime, ForeignKey, Enum
-from sqlalchemy.orm import declarative_base, relationship
+from sqlalchemy.orm import relationship
 import enum
 
-Base = declarative_base()
-
+from app.core.database import Base
 
 class PartCategory(str, enum.Enum):
     CPU = "cpu"

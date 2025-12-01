@@ -2,27 +2,27 @@
 Database Setup. Run this code to create your database. 
 
 python setup_db.py
-
 """
-import sys
-sys.path.insert(0, 'src')
 
-from sqlalchemy import create_engine
+import sys
+sys.path.insert(0, "src")
+
 from sqlalchemy.orm import sessionmaker
-from app.models.parts import Base, Part, Pricing, PartCategory, PriceCondition # type: ignore
+
+from app.core.database import Base, engine  
+
+from app.models.user import User
+from app.models.parts import Part, Pricing, PartCategory, PriceCondition  
 from app.models.build_list import Build, BuildPart
 
-# Create SQLite database
-engine = create_engine('sqlite:///./pc_builder.db', echo=True)
-
 # Create all tables
-Base.metadata.create_all(engine)
+Base.metadata.create_all(bind=engine)
 
 # Create session
-Session = sessionmaker(bind=engine)
-session = Session()
+SessionLocal = sessionmaker(bind=engine)
+session = SessionLocal()
 
-print("✅ Database tables created!")
+print("Database tables created!")
 
 # To add more parts to a certain category, have to increment category name. IE: CPU1, CPU2, Motherboard1, Motherboard2
 

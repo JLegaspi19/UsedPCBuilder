@@ -6,6 +6,7 @@ from app.core.database import Base, engine
 from app.core.settings import settings
 from app.routes import parts
 from app.routes import build_list
+from app.routes import user
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -18,6 +19,7 @@ app = FastAPI(
 
 app.include_router(parts.router)
 app.include_router(build_list.router)
+app.include_router(user.router)
 
 @app.get("/")
 def root():

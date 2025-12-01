@@ -15,7 +15,7 @@ class BuildListRepository:
 # Create a new build. Using string for name and description. Saved in DB as int
 
     @staticmethod
-    def create_build(db: Session, build: BuildCreate) -> Build:
+    def create_build(db: Session, build: BuildCreate, user_id: int) -> Build:
         """
         Create a new build.
 
@@ -28,7 +28,8 @@ class BuildListRepository:
         """
         new_build = Build(
             name=build.name,
-            description=build.description
+            description=build.description,
+            user_id=user_id
         )
         db.add(new_build)
         db.commit()
@@ -38,7 +39,7 @@ class BuildListRepository:
 # Delete build via Build ID
 
     @staticmethod
-    def delete_build(db: Session, build_id: int) -> bool:
+    def delete_build(db: Session, build_id: int,user_id: int) -> bool:
         """
         Delete a build and all its parts via build ID
 
@@ -49,7 +50,7 @@ class BuildListRepository:
         Returns:
             bool: True if deleted successfully, False if not found
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id).first()
     
         if not build:
             return False
@@ -61,7 +62,7 @@ class BuildListRepository:
 # Get Build with Parts List
 
     @staticmethod
-    def get_build_by_id(db: Session, build_id: int) -> Build | None:
+    def get_build_by_id(db: Session, build_id: int, user_id: int) -> Build | None:
         """
             Get build by ID with all its parts.
 
@@ -74,7 +75,7 @@ class BuildListRepository:
         """
         return (
         db.query(Build)
-        .filter(Build.id == build_id)
+        .filter(Build.id == build_id,Build.user_id == user_id)
         .first()
     )
 
@@ -447,7 +448,8 @@ class BuildListRepository:
     def update_build(
         db: Session,
         build_id: int,
-        build_update: BuildUpdate
+        build_update: BuildUpdate,
+        user_id: int
     ) -> Build | None:
         """
         Update a build's name and/or description.
@@ -460,7 +462,7 @@ class BuildListRepository:
         Returns:
             Build | None: Updated build if found, None otherwise
         """
-        build = db.query(Build).filter(Build.id == build_id).first()
+        build = db.query(Build).filter(Build.id == build_id,Build.user_id == user_id).first()
     
         if not build:
             return None
