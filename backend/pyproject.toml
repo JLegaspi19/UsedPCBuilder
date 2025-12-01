@@ -6,6 +6,9 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[all]>=0.118.0",
+    "pwdlib[argon2]>=0.3.0",
+    "pydantic-settings>=2.11.0",
+    "pyjwt>=2.10.1",
     "sqlalchemy>=2.0.43",
 ]
 
@@ -17,13 +20,13 @@ dev = [
 [tool.ruff]
 line-length = 88
 lint.select = ["ALL"]
-fix = true
 lint.ignore = [
     "E501",  # line too long (handled by line-length)
     "D107",  # missing docstring in __init__
     "D104",  # missing docstring in package
     "D",     # missing docstring in public modules, classes, functions, and methods
 ]
+fix = true
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]
