@@ -452,6 +452,7 @@ def remove_part_from_build(
     build_id: int,
     build_part_id: int,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
 ):
     """
     Remove a part from the build.
@@ -464,12 +465,13 @@ def remove_part_from_build(
     Raises:
         HTTPException: If build part not found
     """
-    deleted = BuildListRepository.remove_part_from_build(db, build_part_id)
+    user = get_current_user(token, db)
+    deleted = BuildListRepository.remove_part_from_build(db, build_id,build_part_id,user.id,)
     
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Part not found in build"
+            detail="Build not found or part not found in build"
         )
     
 @router.put(
