@@ -427,7 +427,7 @@ class BuildListRepository:
 # Delete part from build using build_part_id
 
     @staticmethod
-    def remove_part_from_build(db: Session, build_part_id: int) -> bool:
+    def remove_part_from_build(db: Session, build_id: int, build_part_id: int, user_id: int,) -> bool:
         """
         Remove a part from a build via PartID
 
@@ -439,9 +439,10 @@ class BuildListRepository:
             bool: True if deleted successfully, False if not found
         """
         build_part = (
-        db.query(BuildPart)
-        .filter(BuildPart.id == build_part_id)
-        .first()
+            db.query(BuildPart)
+            .join(Build, BuildPart.build_id == Build.id)
+            .filter(BuildPart.id == build_part_id,BuildPart.build_id == build_id,Build.user_id == user_id,)
+            .first()
     )
     
         if not build_part:
