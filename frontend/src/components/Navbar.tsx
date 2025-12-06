@@ -11,12 +11,16 @@ import UserButton from "./UserButton";
 
 const navList = [
 	{
-		label: "Dashboard",
+		label: "Home",
 		link: "/",
 	},
 	{
-		label: "Summary",
-		link: "/summary",
+		label: "Parts",
+		link: "/parts",
+	},
+	{
+		label: "Builds",
+		link: "/builds",
 	},
 	{
 		label: "About",
@@ -31,10 +35,11 @@ const navList = [
 export function Navbar() {
 	return (
 		<div className="hidden border-separate border-b bg-secondary md:block">
-			<nav className="container flex items-center px-8">
-				<div className="flex h-[80px] min-h-[60px] items-center gap-x-4">
+			<nav className="relative flex items-center h-[80px] px-8">
+				<div className="flex items-center gap x-4">
 					<Logo />
-					<div className="flex h-full">
+
+					<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-full items-center gap-2">
 						{navList.map((item) => (
 							<NavbarItem
 								key={item.link}
@@ -44,7 +49,7 @@ export function Navbar() {
 						))}
 					</div>
 				</div>
-				<div className="flex items-center gap-2">
+				<div className="flex items-center gap-2 ml-auto">
 					<Link href="/sign-in">
 						<Button variant={"ghost"}>
 							<LogIn />
