@@ -15,8 +15,8 @@ const navList = [
 		link: "/",
 	},
 	{
-		label: "Parts",
-		link: "/parts",
+		label: "Components",
+		link: "/part",
 	},
 	{
 		label: "Builds",
