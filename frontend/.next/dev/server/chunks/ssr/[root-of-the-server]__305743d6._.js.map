@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/Mister%20PC/Desktop/CompE561-Project/used-pc-builder-frontend/used-pc-builder/frontend/src/app/page.tsx"],"sourcesContent":["export default function Home() {\n\treturn <div>Home Page</div>;\n}\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACvB,qBAAO,8OAAC;kBAAI;;;;;;AACb"}}]
-}
