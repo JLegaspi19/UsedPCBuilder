@@ -38,9 +38,14 @@ A Platform designed to help builders find the best deals on both new and used co
    uv run python setup_db.py
 ```
 
-6. **Run the server**
+6. **Set up CORS Middleware** (replace existing IP with your own IPv4)
 ```bash
-   uv run uvicorn app.main:app --reload
+       allow_origins=["http://YOURIP:3000"],
+```
+
+7. **Run the server**
+```bash
+   uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 7. **Access the API**
@@ -69,6 +74,6 @@ used-pc-builder/
 │   │   └── setup_db.py        # Database initialization
 │   ├── pyproject.toml         # Project dependencies
 │   └── uv.lock                # Locked dependencies
-├── frontend/                  # Frontend (Soon)
+├── frontend/                  # Frontend 
 └── README.md                  # This file
 ```
