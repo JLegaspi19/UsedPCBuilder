@@ -81,6 +81,28 @@ def delete_build(
             detail=f"Build with id {build_id} not found"
         )
 
+@router.get(
+    "/me",
+    response_model=list[BuildOut],
+)
+def get_my_builds(
+    db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
+) -> list[BuildOut]:
+    """
+    Get all builds for the current user.
+    
+    Args:
+        db: Database session
+        token: OAuth2 token
+        
+    Returns:
+        list[BuildOut]: List of all user's builds
+    """
+    user = get_current_user(token, db)
+    builds = BuildListRepository.get_builds_by_user(db, user.id)
+    return builds
+
 # Route to get list of parts from build. Requires ID of build. 
 
 @router.get(
@@ -507,3 +529,4 @@ def update_build(
         )
     
     return updated_build
+
