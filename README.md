@@ -40,7 +40,7 @@ A Platform designed to help builders find the best deals on both new and used co
 
 6. **Set up CORS Middleware** (replace existing IP with your own IPv4)
 ```bash
-       allow_origins=["http://YOURIP:3000"],
+       allow_origins=["http://YOURIP:3000"]
 ```
 
 7. **Run the server**
@@ -48,7 +48,7 @@ A Platform designed to help builders find the best deals on both new and used co
    uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-7. **Access the API**
+8. **Access the API**
    - API Documentation: http://127.0.0.1:8000/docs
    - Alternative Docs: http://127.0.0.1:8000/redoc
 

@@ -19,7 +19,7 @@ ipconfig
 NEXT_PUBLIC_API_URL=http://12.2.2.57:8000
 ```
 
-4. Run the development server:
+4. Run the development server in frontend folder:
 ```bash
 npm run dev -- --host
 ```
