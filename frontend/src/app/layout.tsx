@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "Budget Buddy 💰",
+	title: " UsedPCBuilder",
 	description:
-		"Your personal finance companion app to track expenses, manage budgets, and achieve your financial goals with ease.",
+		"Website that allows you to curate a custom Gaming PC parts list with both new and used parts.",
 };
 
 export default function RootLayout({
