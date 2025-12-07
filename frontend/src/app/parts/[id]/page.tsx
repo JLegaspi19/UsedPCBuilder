@@ -34,7 +34,7 @@ export default function PartDetailPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts/${id}`)
+    fetch(`http://localhost:8000/parts/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setPart(data);
