@@ -40,7 +40,7 @@ A Platform designed to help builders find the best deals on both new and used co
 
 6. **Run the server**
 ```bash
-   uv run uvicorn app.main:app --reload
+   uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 7. **Access the API**
