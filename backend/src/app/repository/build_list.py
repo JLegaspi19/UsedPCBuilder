@@ -483,3 +483,22 @@ class BuildListRepository:
         db.commit()
         db.refresh(build)
         return build
+    
+    @staticmethod
+    def get_builds_by_user(db: Session, user_id: int) -> list[Build]:
+        """
+        Get all builds for a specific user.
+
+        Args:
+            db: Database session
+            user_id: ID of the user
+
+        Returns:
+            list[Build]: List of all builds belonging to the user
+        """
+        return (
+        db.query(Build)
+        .filter(Build.user_id == user_id)
+        .order_by(Build.created_at.desc())
+        .all()
+    )
