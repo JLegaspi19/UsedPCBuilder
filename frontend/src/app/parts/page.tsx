@@ -86,7 +86,7 @@ export default function PartsPage() {
   // Fetch All Parts
   // ---------------------------------------------
   useEffect(() => {
-    fetch("http://localhost:8000/parts")
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts`)
       .then((res) => res.json())
       .then((data) => {
         setParts(data);
@@ -128,18 +128,29 @@ export default function PartsPage() {
 
       {/* ---------- CATEGORY TABS ---------- */}
       <Tabs value={activeTab || undefined} className="mb-6">
-        <TabsList className="flex flex-wrap gap-1">
+        <div className="md:hidden overflow-x-auto -mx-6 px-6">
+          <TabsList className="inline-flex w-max min-w-full">
+            {categories.map((cat) => (
+              <TabsTrigger key={cat} value={cat} asChild className="whitespace-nowrap">
+                <Link href={`/parts/category/${cat}`}>
+                  {categoryLabels[cat]}
+                </Link>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
 
-          {/* DYNAMIC CATEGORY TABS */}
-          {categories.map((cat) => (
-            <TabsTrigger key={cat} value={cat} asChild>
-              <Link href={`/parts/category/${cat}`}>
-                {categoryLabels[cat]}
-              </Link>
-            </TabsTrigger>
-          ))}
-
-        </TabsList>
+        <div className="hidden md:block">
+          <TabsList className="grid grid-cols-4 lg:grid-cols-7 gap-2 h-auto">
+            {categories.map((cat) => (
+              <TabsTrigger key={cat} value={cat} asChild>
+                <Link href={`/parts/category/${cat}`}>
+                  {categoryLabels[cat]}
+                </Link>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
       </Tabs>
 
       {/* ---------- PART CARDS GRID ---------- */}

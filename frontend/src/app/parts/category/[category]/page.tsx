@@ -40,7 +40,7 @@ export default function CategoryPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:8000/parts/category/${category}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts/category/${category}`)
       .then((res) => res.json())
       .then((data) => {
         setParts(data);

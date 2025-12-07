@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import {
   Card,
   CardHeader,
@@ -10,6 +11,7 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 interface Pricing {
   id: number;
@@ -34,7 +36,7 @@ export default function PartDetailPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:8000/parts/${id}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setPart(data);
@@ -48,6 +50,10 @@ export default function PartDetailPage() {
 
   return (
     <div className="p-6 flex justify-center">
+      <div className="w-full max-w-3xl">
+        <Button variant="outline" asChild className="mb-4">
+          <Link href="/parts">← Back to Parts</Link>
+        </Button>
       <Card className="w-full max-w-3xl shadow-lg">
         
         {/* ---------- HEADER ---------- */}
@@ -121,10 +127,10 @@ export default function PartDetailPage() {
             )}
           </div>
         </CardContent>
-
         <CardFooter className="text-sm text-muted-foreground">
         </CardFooter>
       </Card>
+    </div>
     </div>
   );
 }
