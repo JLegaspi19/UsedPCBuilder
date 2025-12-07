@@ -21,7 +21,7 @@ NEXT_PUBLIC_API_URL=http://12.2.2.57:8000
 
 4. Run the development server in frontend folder:
 ```bash
-npm run dev -- --host
+npm run dev
 ```
 
 5. To view the site on your device, search your IP with port :3000
