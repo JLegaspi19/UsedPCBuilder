@@ -9,22 +9,27 @@ Please make sure you have already initialized your backend.
 NEXT_PUBLIC_API_URL=http://12.2.2.57:8000
 ```
 
-2. Install NPM dependencies
+2. Navigate into /frontend/src/lib/api.ts and change the URL at the top of the file to match your current IPv4. Keep the port as 8000.
+```
+const API_BASE_URL = "http://12.2.2.57:8000"
+```
+
+3. Install NPM dependencies
 ```bash
 npm install
 ```
 
-3. Run the development server in frontend folder:
+4. Run the development server in frontend folder:
 ```bash
 npm run dev
 ```
 
-4. To view the site on your device (local development):
+5. To view the site on your device (local development):
 ```bash
 http://localhost:3000
 ```
 
-5. To view site from other devices on the same WiFi network, use your IPv4 address in URL:
+6. To view site from other devices on the same WiFi network, use your IPv4 address in URL:
 ```bash
 http://12.2.2.57:3000
 ```

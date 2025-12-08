@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://10.0.0.57:8000";
+const API_BASE_URL = "http://12.2.2.57:8000";
 
 interface RequestOptions {
 	method?: "GET" | "POST" | "PUT" | "DELETE";
