@@ -147,6 +147,7 @@ from app.services import build_list as build_list_service
 def get_build_total(
     build_id: int,
     db: Annotated[Session, Depends(get_db)],
+    token: Annotated[str, Depends(oauth2_scheme)],
 ):
     """
     Get the total price of all parts in a build.
@@ -161,7 +162,8 @@ def get_build_total(
     Raises:
         HTTPException: If build with given ID is not found
     """
-    total = build_list_service.calculate_build_total_price(db, build_id)
+    user = get_current_user(token, db) 
+    total = build_list_service.calculate_build_total_price(db, build_id, user.id)
     
     if total is None:
         raise HTTPException(
