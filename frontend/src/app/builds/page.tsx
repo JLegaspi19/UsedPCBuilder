@@ -117,7 +117,7 @@ export default function Builds() {
                 <CardTitle>Create New Build</CardTitle>
               </div>
               <CardDescription>
-                Start building your Gaming PC from scratch
+                Start building your dream PC from scratch
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-grow">
@@ -176,6 +176,7 @@ export default function Builds() {
                 value={buildName}
                 onChange={(e) => setBuildName(e.target.value)}
                 disabled={isCreating}
+                maxLength={100}
               />
             </div>
 
@@ -188,6 +189,8 @@ export default function Builds() {
                 onChange={(e) => setBuildDescription(e.target.value)}
                 disabled={isCreating}
                 rows={4}
+                maxLength={500}
+                className="resize-none"
               />
             </div>
 

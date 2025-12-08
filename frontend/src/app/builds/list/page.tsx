@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, PackagePlus } from "lucide-react";
+import { Loader2, PackagePlus, Trash2 } from "lucide-react";
 
 interface Build {
   id: number;
@@ -19,6 +19,7 @@ interface Build {
   description: string;
   created_at: string;
   updated_at: string;
+  total_price?: number;
 }
 
 export default function BuildsList() {
@@ -52,7 +53,32 @@ export default function BuildsList() {
       }
 
       const data = await response.json();
-      setBuilds(data);
+      
+      // Fetch total price for each build
+      const buildsWithTotals = await Promise.all(
+        data.map(async (build: Build) => {
+          try {
+            const totalResponse = await fetch(
+              `${process.env.NEXT_PUBLIC_API_URL}/builds/${build.id}/total`,
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+              }
+            );
+            
+            if (totalResponse.ok) {
+              const totalData = await totalResponse.json();
+              return { ...build, total_price: totalData.total_price };
+            }
+          } catch (err) {
+            console.error(`Failed to fetch total for build ${build.id}:`, err);
+          }
+          return build;
+        })
+      );
+      
+      setBuilds(buildsWithTotals);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load builds");
     } finally {
@@ -67,6 +93,45 @@ export default function BuildsList() {
       month: "long",
       day: "numeric",
     });
+  };
+
+  const handleDeleteBuild = async (buildId: number, buildName: string, e: React.MouseEvent) => {
+    // Stop the click from propagating to the card
+    e.stopPropagation();
+
+    if (!confirm(`Are you sure you want to delete "${buildName}"? This action cannot be undone.`)) {
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        alert("You must be logged in to delete builds");
+        return;
+      }
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/builds/${buildId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || "Failed to delete build");
+      }
+
+      // Refresh the builds list
+      await fetchBuilds();
+    } catch (err) {
+      console.error("Error deleting build:", err);
+      alert(err instanceof Error ? err.message : "Failed to delete build");
+    }
   };
 
   if (loading) {
@@ -100,7 +165,7 @@ export default function BuildsList() {
               {builds.length} {builds.length === 1 ? "build" : "builds"} total
             </p>
           </div>
-          <Button onClick={() => router.push("/builds")}>
+          <Button onClick={() => router.push("/builds")} className="cursor-pointer">
             <PackagePlus className="h-4 w-4 mr-2" />
             New Build
           </Button>
@@ -126,18 +191,35 @@ export default function BuildsList() {
                 onClick={() => router.push(`/builds/${build.id}`)}
               >
                 <CardHeader>
-                  <CardTitle className="line-clamp-1">{build.name}</CardTitle>
-                  <CardDescription className="line-clamp-2">
-                    {build.description}
-                  </CardDescription>
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <CardTitle className="line-clamp-1">{build.name}</CardTitle>
+                      <CardDescription className="line-clamp-2">
+                        {build.description}
+                      </CardDescription>
+                    </div>
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      onClick={(e) => handleDeleteBuild(build.id, build.name, e)}
+                      className="cursor-pointer shrink-0 h-8 w-8"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Created: {formatDate(build.created_at)}
-                  </p>
+                  {build.total_price !== undefined && (
+                    <div className="text-lg font-semibold">
+                      Total: ${build.total_price.toFixed(2)}
+                    </div>
+                  )}
                 </CardContent>
-                <CardFooter>
-                  <Button variant="outline" className="w-full">
+                <CardFooter className="flex items-center justify-between">
+                  <p className="text-xs text-muted-foreground">
+                    {formatDate(build.created_at)}
+                  </p>
+                  <Button variant="outline" className="cursor-pointer">
                     View Build
                   </Button>
                 </CardFooter>

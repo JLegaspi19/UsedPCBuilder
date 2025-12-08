@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { formatSpecLabel } from "@/lib/utils";
+import { formatSpecLabel, formatSpecValue, formatCategoryLabel } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 
@@ -75,7 +75,7 @@ export default function CategoryPage() {
                 <CardHeader>
                   <CardTitle className="text-xl">{part.name}</CardTitle>
                   <CardDescription className="capitalize">
-                    {part.category} • {part.manufacturer}
+                    {formatCategoryLabel(part.category)} • {part.manufacturer}
                   </CardDescription>
                 </CardHeader>
 
