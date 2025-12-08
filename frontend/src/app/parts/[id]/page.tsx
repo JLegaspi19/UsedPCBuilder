@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Card,
@@ -12,6 +12,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { formatSpecLabel, formatSpecValue, formatCategoryLabel } from "@/lib/utils";
 
 interface Pricing {
   id: number;
@@ -60,7 +61,7 @@ export default function PartDetailPage() {
         <CardHeader>
           <CardTitle className="text-3xl">{part.name}</CardTitle>
           <CardDescription className="capitalize">
-            {part.manufacturer} • {part.category}
+            {formatCategoryLabel(part.category)}
           </CardDescription>
         </CardHeader>
 
@@ -72,12 +73,18 @@ export default function PartDetailPage() {
                 <h2 className="text-xl font-semibold mb-3">Specifications</h2>
 
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                    <div className="contents">
+                        <dt className="font-medium">
+                          Manufacturer
+                        </dt>
+                      <dd>{part.manufacturer}</dd>
+                    </div>
                     {Object.entries(part.specs).map(([key, value]) => (
                         <div key={key} className="contents">
-                            <dt className="font-medium capitalize">
-                                 {key.replace(/_/g, " ")}
+                            <dt className="font-medium">
+                                {formatSpecLabel(key)}
                             </dt>
-                        <dd>{String(value)}</dd>
+                        <dd>{formatSpecValue(value)}</dd>
                     </div>
                  ))}
             </dl>
