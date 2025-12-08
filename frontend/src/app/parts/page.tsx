@@ -86,7 +86,7 @@ export default function PartsPage() {
   // Fetch All Parts
   // ---------------------------------------------
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/parts/`)
       .then((res) => res.json())
       .then((data) => {
         setParts(data);
