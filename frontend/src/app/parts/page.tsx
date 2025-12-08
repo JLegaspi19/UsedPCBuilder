@@ -18,7 +18,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 
-import { formatSpecLabel } from "@/lib/utils";
+import { formatSpecLabel, formatSpecValue, formatCategoryLabel } from "@/lib/utils";
 
 // ---------------------------------------------
 // Data Types
@@ -168,7 +168,7 @@ export default function PartsPage() {
                 <CardHeader>
                   <CardTitle className="text-xl">{part.name}</CardTitle>
                   <CardDescription className="capitalize">
-                    {part.category} • {part.manufacturer}
+                    {formatCategoryLabel(part.category)} • {part.manufacturer}
                   </CardDescription>
                 </CardHeader>
 
