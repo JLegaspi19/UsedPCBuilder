@@ -38,15 +38,15 @@ export function Navbar() {
 
 	return (
 		<>
-			{/* Desktop Navbar */}
+			{/* desktop nav bar */}
 			<div className="hidden border-separate border-b bg-secondary lg:block">
-				<nav className="relative flex items-center h-[80px] px-8">
-					{/* Logo - Far Left with fixed width to prevent collision */}
+				<nav className="relative flex items-center h-[70px] px-8">
+					{/* logo keep far left */}
 					<div className="flex items-center flex-shrink-0 min-w-fit pr-4">
 						<Logo />
 					</div>
 
-					{/* Centered Navigation */}
+					{/* nav buttons centered */}
 					<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-full items-center gap-1">
 						{navList.map((item) => (
 							<NavbarItem
@@ -57,7 +57,7 @@ export function Navbar() {
 						))}
 					</div>
 
-					{/* Right Side Actions - Far Right */}
+					{/* keep user stuff far right */}
 					<div className="flex items-center gap-2 ml-auto flex-shrink-0">
 						{isLoggedIn ? (
 							<>
@@ -91,7 +91,7 @@ export function Navbar() {
 				</nav>
 			</div>
 
-			{/* Mobile Navbar */}
+			{/* mobile */}
 			<div className="border-separate border-b bg-secondary lg:hidden">
 				<nav className="flex items-center justify-between h-[60px] px-4">
 					<div className="flex-shrink-0">
@@ -110,7 +110,7 @@ export function Navbar() {
 					</div>
 				</nav>
 
-				{/* Mobile Menu Dropdown */}
+				{/* mobile */}
 				{mobileMenuOpen && (
 					<div className="border-t bg-background">
 						<div className="flex flex-col space-y-1 p-4">
