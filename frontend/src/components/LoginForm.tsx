@@ -47,12 +47,12 @@ export function LoginForm() {
 		mutationFn: ({ email, password }: { email: string; password: string }) =>
 			authApi.login(email, password),
 		onSuccess: (data) => {
-			// Store the token in localStorage
 			localStorage.setItem("token", data.access_token);
 			toast.success("Login successful!");
 			form.reset();
-			// Redirect to home page or dashboard
 			router.push("/");
+			// Force page reload to update navbar after login
+			window.location.href = "/";
 		},
 		onError: (error) => {
 			toast.error(error.message || "Login failed");

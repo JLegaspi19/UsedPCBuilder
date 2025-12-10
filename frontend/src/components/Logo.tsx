@@ -7,8 +7,8 @@ export default function Logo() {
 			href="/"
 			className="flex items-center gap-2"
 		>
-			<ComputerIcon className="stroke h-11 w-11 stroke-amber-500 stroke-[1.5]" />
-			<p className="bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-3xl font-bold leading-tight tracking-tighter text-transparent">
+			<ComputerIcon className="h-11 w-11 stroke-primary stroke-[1.5]" />
+			<p className="bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-3xl font-bold leading-tight tracking-tighter text-transparent">
 				UsedPCBuilder
 			</p>
 		</Link>

@@ -5,70 +5,100 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { LogIn, UserRoundPlus, Menu, X } from "lucide-react";
+import { LogIn, UserRoundPlus, Menu, X, LogOut } from "lucide-react";
 import { ThemeSwitcherButton } from "./ThemeSwitcherButton";
-import UserButton from "./UserButton";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { isAuthenticated, logout } from "@/lib/auth";
 
 const navList = [
 	{ label: "Home", link: "/" },
 	{ label: "Parts", link: "/parts" },
 	{ label: "Builds", link: "/builds" },
-	{ label: "About", link: "/about" },
 	{ label: "Support", link: "/support" },
 ];
 
-// Add this interface above the Navbar component
 interface NavbarItemProps {
 	readonly link: string;
 	readonly label: string;
 	readonly clickCallBack?: () => void;
+	readonly isMobile?: boolean;
 }
 
 export function Navbar() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+	useEffect(() => {
+		setIsLoggedIn(isAuthenticated());
+	}, []);
+
+	const handleLogout = () => {
+		logout();
+	};
 
 	return (
 		<>
 			{/* Desktop Navbar */}
-			<div className="hidden border-separate border-b bg-secondary md:block">
+			<div className="hidden border-separate border-b bg-secondary lg:block">
 				<nav className="relative flex items-center h-[80px] px-8">
-					<div className="flex items-center gap-x-4">
+					{/* Logo - Far Left with fixed width to prevent collision */}
+					<div className="flex items-center flex-shrink-0 min-w-fit pr-4">
 						<Logo />
-
-						<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-full items-center gap-2">
-							{navList.map((item) => (
-								<NavbarItem
-									key={item.link}
-									link={item.link}
-									label={item.label}
-								/>
-							))}
-						</div>
 					</div>
-					<div className="flex items-center gap-2 ml-auto">
-						<Link href="/sign-in">
-							<Button variant={"ghost"}>
-								<LogIn />
-							</Button>
-						</Link>
-						<Link href="/sign-up">
-							<Button variant={"ghost"}>
-								<UserRoundPlus />
-							</Button>
-						</Link>
+
+					{/* Centered Navigation */}
+					<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-full items-center gap-1">
+						{navList.map((item) => (
+							<NavbarItem
+								key={item.link}
+								link={item.link}
+								label={item.label}
+							/>
+						))}
+					</div>
+
+					{/* Right Side Actions - Far Right */}
+					<div className="flex items-center gap-2 ml-auto flex-shrink-0">
+						{isLoggedIn ? (
+							<>
+								<Button 
+									variant={"ghost"} 
+									className="cursor-pointer"
+									onClick={handleLogout}
+								>
+									<LogOut className="mr-2 h-4 w-4" />
+									Sign Out
+								</Button>
+							</>
+						) : (
+							<>
+								<Link href="/sign-in" className="cursor-pointer">
+									<Button variant={"ghost"} className="cursor-pointer">
+										<LogIn className="mr-2 h-4 w-4" />
+										Sign In
+									</Button>
+								</Link>
+								<Link href="/sign-up" className="cursor-pointer">
+									<Button variant={"default"} className="cursor-pointer">
+										<UserRoundPlus className="mr-2 h-4 w-4" />
+										Sign Up
+									</Button>
+								</Link>
+							</>
+						)}
 						<ThemeSwitcherButton />
-						<UserButton />
 					</div>
 				</nav>
 			</div>
 
 			{/* Mobile Navbar */}
-			<div className="border-separate border-b bg-secondary md:hidden">
+			<div className="border-separate border-b bg-secondary lg:hidden">
 				<nav className="flex items-center justify-between h-[60px] px-4">
-					<Logo />
+					<div className="flex-shrink-0">
+						<Logo />
+					</div>
 					
-					<div className="flex items-center gap-2">
+					<div className="flex items-center gap-2 flex-shrink-0">
 						<ThemeSwitcherButton />
 						<Button
 							variant="ghost"
@@ -90,21 +120,40 @@ export function Navbar() {
 									link={item.link}
 									label={item.label}
 									clickCallBack={() => setMobileMenuOpen(false)}
+									isMobile={true}
 								/>
 							))}
 							<div className="flex flex-col gap-2 pt-4 border-t mt-2">
-								<Link href="/sign-in" onClick={() => setMobileMenuOpen(false)}>
-									<Button variant="outline" className="w-full justify-start">
-										<LogIn className="mr-2" />
-										Sign In
-									</Button>
-								</Link>
-								<Link href="/sign-up" onClick={() => setMobileMenuOpen(false)}>
-									<Button variant="default" className="w-full justify-start">
-										<UserRoundPlus className="mr-2" />
-										Sign Up
-									</Button>
-								</Link>
+								{isLoggedIn ? (
+									<>
+										<Button 
+											variant="outline" 
+											className="w-full justify-start cursor-pointer"
+											onClick={() => {
+												handleLogout();
+												setMobileMenuOpen(false);
+											}}
+										>
+											<LogOut className="mr-2 h-4 w-4" />
+											Sign Out
+										</Button>
+									</>
+								) : (
+									<>
+										<Link href="/sign-in" onClick={() => setMobileMenuOpen(false)} className="cursor-pointer">
+											<Button variant="outline" className="w-full justify-start cursor-pointer">
+												<LogIn className="mr-2 h-4 w-4" />
+												Sign In
+											</Button>
+										</Link>
+										<Link href="/sign-up" onClick={() => setMobileMenuOpen(false)} className="cursor-pointer">
+											<Button variant="default" className="w-full justify-start cursor-pointer">
+												<UserRoundPlus className="mr-2 h-4 w-4" />
+												Sign Up
+											</Button>
+										</Link>
+									</>
+								)}
 							</div>
 						</div>
 					</div>
@@ -114,16 +163,36 @@ export function Navbar() {
 	);
 }
 
-function NavbarItem({ link, label, clickCallBack }: NavbarItemProps) {
+function NavbarItem({ link, label, clickCallBack, isMobile = false }: NavbarItemProps) {
 	const pathname = usePathname();
 	const isActive = pathname === link;
+	
+	if (isMobile) {
+		return (
+			<Link
+				href={link}
+				className={cn(
+					"px-4 py-2 rounded-md text-base font-medium transition-colors",
+					isActive 
+						? "bg-primary text-primary-foreground" 
+						: "text-muted-foreground hover:text-foreground hover:bg-accent"
+				)}
+				onClick={() => {
+					if (clickCallBack) clickCallBack();
+				}}
+			>
+				{label}
+			</Link>
+		);
+	}
+	
 	return (
-		<div className="relative flex items-center">
+		<div className="relative flex items-center h-full">
 			<Link
 				href={link}
 				className={cn(
 					buttonVariants({ variant: "ghost" }),
-					"w-full justify-start text-lg text-muted-foreground hover:text-foreground",
+					"h-full px-4 flex items-center text-base font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
 					isActive && "text-foreground"
 				)}
 				onClick={() => {
@@ -133,7 +202,7 @@ function NavbarItem({ link, label, clickCallBack }: NavbarItemProps) {
 				{label}
 			</Link>
 			{isActive && (
-				<div className="absolute -bottom-[2px] left-1/2 hidden h-[3px] w-[80%] -translate-x-1/2 rounded-xl bg-amber-500 md:block" />
+				<div className="absolute bottom-0 left-1/2 h-[3px] w-[80%] -translate-x-1/2 rounded-t-xl bg-primary" />
 			)}
 		</div>
 	);
