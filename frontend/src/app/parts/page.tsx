@@ -143,7 +143,7 @@ export default function PartsPage() {
         <div className="hidden md:block">
           <TabsList className="grid grid-cols-4 lg:grid-cols-7 gap-2 h-auto">
             {categories.map((cat) => (
-              <TabsTrigger key={cat} value={cat} asChild>
+              <TabsTrigger key={cat} value={cat} asChild className="hover:bg-accent hover:text-black">
                 <Link href={`/parts/category/${cat}`}>
                   {categoryLabels[cat]}
                 </Link>
