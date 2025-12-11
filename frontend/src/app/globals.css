@@ -188,3 +188,9 @@
     letter-spacing: var(--tracking-normal);
 	}
 }
+
+/* Add this to your globals.css file */
+
+button {
+  cursor: pointer;
+}
