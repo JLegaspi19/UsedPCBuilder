@@ -23,6 +23,8 @@ class PartOut(BaseModel):
     category: str
     specs: dict
     
+    pricing: list[PricingOut] = [] # output price when getting part
+
     class Config:
         from_attributes = True
 

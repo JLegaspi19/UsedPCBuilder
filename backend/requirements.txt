@@ -9,11 +9,17 @@ anyio==4.11.0
     #   httpx
     #   starlette
     #   watchfiles
+argon2-cffi==25.1.0
+    # via pwdlib
+argon2-cffi-bindings==25.1.0
+    # via argon2-cffi
 certifi==2025.10.5
     # via
     #   httpcore
     #   httpx
     #   sentry-sdk
+cffi==2.0.0
+    # via argon2-cffi-bindings
 click==8.3.0
     # via
     #   rich-toolkit
@@ -66,6 +72,10 @@ mdurl==0.1.2
     # via markdown-it-py
 orjson==3.11.4
     # via fastapi
+pwdlib==0.3.0
+    # via used-pc-builder (pyproject.toml)
+pycparser==2.23
+    # via cffi
 pydantic==2.12.3
     # via
     #   fastapi
@@ -77,9 +87,13 @@ pydantic-core==2.41.4
 pydantic-extra-types==2.10.6
     # via fastapi
 pydantic-settings==2.11.0
-    # via fastapi
+    # via
+    #   used-pc-builder (pyproject.toml)
+    #   fastapi
 pygments==2.19.2
     # via rich
+pyjwt==2.10.1
+    # via used-pc-builder (pyproject.toml)
 python-dotenv==1.2.1
     # via
     #   pydantic-settings

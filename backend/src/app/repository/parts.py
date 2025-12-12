@@ -1,7 +1,7 @@
 """
 Parts Repo. Routes will call repo functions for parts section
 """
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from app.models.parts import Part
 
 
@@ -19,7 +19,7 @@ class PartsRepository:
         Returns:
             Parts list
         """
-        return db.query(Part).all()
+        return db.query(Part).options(joinedload(Part.pricing)).all()
 
     @staticmethod
     def get_part_by_id(db: Session, part_id: int) -> Part | None:
@@ -35,6 +35,7 @@ class PartsRepository:
         """
         return (
             db.query(Part)
+            .options(joinedload(Part.pricing))
             .filter(Part.id == part_id)
             .first()
         )
@@ -53,6 +54,7 @@ class PartsRepository:
         """
         return (
             db.query(Part)
+            .options(joinedload(Part.pricing))
             .filter(Part.category == category)
             .all()
         )
